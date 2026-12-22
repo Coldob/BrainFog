@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use BrainFog in your research, please cite it using the metadata below."
+title: "BrainFog: Cross-Platform ABF1/ABF2 Electrophysiology Trace Analyzer"
+version: 1.0.0
+date-released: 2026-12-22
+license: MIT
+repository-code: "https://github.com/Coldob/BrainFog"
+url: "https://github.com/Coldob/BrainFog"
+abstract: >-
+  BrainFog is a zero-native-dependency Java 17 desktop application for automated
+  and interactive analysis of ABF1 and ABF2 electrophysiology recordings,
+  featuring MAD baseline z-score thresholding, stimulus artifact detection,
+  candidate-scored peak-to-dip fEPSP slope calculation, and O(1) prefix-sum
+  theta-burst area scoring.
+keywords:
+  - electrophysiology
+  - ABF
+  - fEPSP
+  - theta-burst stimulation
+  - neuroscience
+  - Java
+authors:
+  - family-names: "Barry"
+    given-names: "Coleman"
+    email: "coledobar@gmail.com"
