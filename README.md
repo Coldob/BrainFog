@@ -1,5 +1,7 @@
 # BrainFog
 
+[![DOI](https://zenodo.org/badge/github/1506593884.svg)](https://doi.org/10.5281/zenodo.25518775)
+
 **BrainFog** is a fast, cross-platform, zero-native-dependency desktop application for analyzing Axon Binary Format (`ABF1` and `ABF2`) electrophysiology traces. Built in Java 17 with a modern dark-mode UI, it automates stimulus artifact detection, fEPSP slope quantification, and theta-burst area scoring—while giving researchers full interactive control to inspect and refine markers on every trace.
 
 ---
@@ -55,7 +57,7 @@ java -jar target/BrainFog-1.0.0.jar
 
 ## Author's Note
 
-Hi, this project took a long time to build in order to save me time. I will try my best to resolve any issues that occur or implement suggested changes (some of which I have already thought of—TBD). You can reach me by email at coledobar@gmail.com; I will try to respond in a timely manner, though I do get busy. Special thanks to the Arancio Lab for data and to Aolin Gong for early conceptual ideas toward the ThetaBurst analysis..
+Hi, this project took a long time to build in order to save me time. I will try my best to resolve any issues that occur or implement suggested changes (some of which I have already thought of—TBD). You can reach me by email at coledobar@gmail.com; I will try to respond in a timely manner, though I do get busy. Special thanks to the Arancio Lab for data and to Aolin Gong for early conceptual ideas toward the ThetaBurst analysis.
 
 ---
 
@@ -63,4 +65,4 @@ Hi, this project took a long time to build in order to save me time. I will try 
 
 Full mathematical definitions of BrainFog's signal processing, baseline MAD thresholding, slope regression, and theta-burst area scoring are documented in **[METHODS.md](METHODS.md)** for direct inclusion in academic manuscripts.
 
-The citation for BrainFog can be found in the metadata in **[CITATION.cff](CITATION.cff)** (or click **"Cite this repository"** in the right-hand sidebar on GitHub to copy BibTeX/APA citations).
+The citation for BrainFog can be found in the metadata in **[CITATION.cff](CITATION.cff)** (or click **"Cite this repository"** in the right-hand sidebar on GitHub to copy BibTeX/APA citations) and is permanently archived via Zenodo at **[10.5281/zenodo.25518775](https://doi.org/10.5281/zenodo.25518775)**.
