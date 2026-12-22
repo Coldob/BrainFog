@@ -1,0 +1,82 @@
+name: Build and Release Installers
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-installers:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            installer_type: dmg
+            icon_path: packaging/icon.icns
+            extra_args: --mac-package-name "BrainFog"
+          - os: windows-latest
+            installer_type: exe
+            icon_path: packaging/icon.ico
+            extra_args: --win-dir-chooser --win-menu --win-shortcut
+          - os: ubuntu-latest
+            installer_type: deb
+            icon_path: src/main/resources/icon.png
+            extra_args: --linux-shortcut
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Install Linux packaging dependencies
+        if: matrix.os == 'ubuntu-latest'
+        run: sudo apt-get update && sudo apt-get install -y fakeroot binutils
+
+      - name: Build shaded JAR with Maven
+        run: mvn -B clean package -DskipTests
+
+      - name: Extract version from tag
+        id: vars
+        shell: bash
+        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> $GITHUB_OUTPUT
+
+      - name: Prepare jpackage input directory
+        shell: bash
+        run: |
+          mkdir -p target/jpackage-input
+          cp target/BrainFog-${{ steps.vars.outputs.VERSION }}.jar target/jpackage-input/
+
+      - name: Package native installer with jpackage
+        shell: bash
+        run: |
+          mkdir -p dist
+          jpackage \
+            --type ${{ matrix.installer_type }} \
+            --name BrainFog \
+            --app-version ${{ steps.vars.outputs.VERSION }} \
+            --vendor "Coleman Barry" \
+            --description "Cross-platform ABF1/ABF2 electrophysiology trace analyzer" \
+            --input target/jpackage-input \
+            --main-jar BrainFog-${{ steps.vars.outputs.VERSION }}.jar \
+            --main-class com.app.Main \
+            --icon ${{ matrix.icon_path }} \
+            --dest dist \
+            ${{ matrix.extra_args }}
+
+      - name: Upload installer to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true
