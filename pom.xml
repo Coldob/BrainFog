@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://apache.org"
          xmlns:xsi="http://w3.org"
-         xsi:schemaLocation="http://apache.org http://apache.org">
+         xsi:schemaLocation="http://apache.org https://apache.org">
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.app</groupId>
@@ -40,9 +40,8 @@
     </dependencies>
 
     <build>
-        <finalName>BrainFog</finalName>
+        <finalName>${project.artifactId}-${project.version}</finalName>
         <plugins>
-            <!-- Run directly via terminal: mvn compile exec:java -->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
@@ -52,7 +51,6 @@
                 </configuration>
             </plugin>
 
-            <!-- Build a single runnable fat JAR: mvn package -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>
